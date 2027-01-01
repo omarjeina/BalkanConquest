@@ -1,0 +1,1 @@
+{ "name": "balkan-conquest", "version": "1.0.0", "private": true, "description": "Kviz osvajanja Balkana za lokalni wifi", "scripts": { "start": "node server.js", "test": "node test/sim.js" }, "engines": { "node": ">=16" } }
