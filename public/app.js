@@ -267,7 +267,8 @@ function rules() {
     <h3>Krediti</h3><ul><li>Počinješ sa ${setup.rules.startGold}, a možeš imati najviše ${setup.rules.maxGold}.</li><li>Svake runde: 1 kredit i još 1 na svake 4 teritorije.</li><li>Svaki tačan odgovor donosi 1 kredit. Uči i zarađuj!</li><li>Drugi napad u rundi ima doplatu ${setup.rules.second}.</li><li>Ko osvoji prijestolnicu, uzima do 5 kredita protivnika.</li></ul>
     <h3>Vrste pitanja</h3><p>${setup.types.map(t => t.name).join(', ')}.</p>
     <h3>Savjeti</h3><ul><li>Dron je odličan kad nisi siguran u znanje: suzi ti izbor.</li><li>Nadmoćnog igrača napadnite zajedno. Svaki dodatni napad slabi njegovu odbranu.</li><li>Ko ostane bez zemlje nije ispao: diže ustanak bilo gdje.</li></ul>
-    <h3>Namaz</h3><p>Deset minuta prije podne, ikindije, akšama i jacije stiže obavijest. Kad nastupi vakat, igra se zatvara na 20 minuta, a partija se pauzira i čeka vas. Za sabah stiže podsjetnik 45 minuta prije izlaska sunca, bez zatvaranja igre. Vremena su iz vaktije sa vaktija.ba za grad koji izabereš.</p></div>`;
+    <h3>Namaz</h3><p>Deset minuta prije podne, ikindije, akšama i jacije stiže obavijest. Kad nastupi vakat, igra se zatvara na 20 minuta, a partija se pauzira i čeka vas. Za sabah stiže podsjetnik 45 minuta prije izlaska sunca, bez zatvaranja igre. Vremena su iz vaktije sa vaktija.ba za grad koji izabereš.</p>
+    <h3>Ekran ostaje upaljen</h3><p id="ekran">${esc(ekranStanje())}</p></div>`;
 }
 function openRules() { const d = $('#uputstvo'); d.innerHTML = rules(); d.showModal(); d.scrollTop = 0; }
 
@@ -305,12 +306,16 @@ const registerSw = () => { if ('serviceWorker' in navigator && isSecureContext) 
 
 // ---------- ekran ----------
 // Ekran se ne gasi dok je igra otvorena i vidljiva. Preglednici to daju samo preko HTTPS-a ili na localhostu.
-let budan = null, trazi = false;
+let budan = null, trazi = false, ekranGreska = '';
+const ekranStanje = () => (!isSecureContext ? 'Ne. Ova adresa nije HTTPS, pa preglednik to ne dozvoljava.' : !navigator.wakeLock ? 'Ne. Ovaj preglednik to ne podržava.' : budan && !budan.released ? 'Da, dok je igra otvorena.' : `Ne. Telefon je odbio, najčešće zbog štednje baterije.${ekranGreska ? ` (${ekranGreska})` : ''}`);
+const pisiEkran = () => { const e = $('#ekran'); if (e) e.textContent = ekranStanje(); };
 async function drziEkran() {
   if (!navigator.wakeLock || document.hidden || trazi || (budan && !budan.released)) return;
-  trazi = true; try { budan = await navigator.wakeLock.request('screen'); } catch {} trazi = false; // npr. štednja baterije: proba opet na sljedeći dodir
+  trazi = true;
+  try { budan = await navigator.wakeLock.request('screen'); ekranGreska = ''; budan.addEventListener('release', () => { pisiEkran(); setTimeout(drziEkran, 500); }); } catch (e) { ekranGreska = e.name; }
+  trazi = false; pisiEkran();
 }
-document.addEventListener('visibilitychange', drziEkran); document.addEventListener('click', drziEkran); drziEkran();
+document.addEventListener('visibilitychange', drziEkran); document.addEventListener('click', drziEkran); setInterval(drziEkran, 5000); drziEkran(); // telefon može odbiti ili prekinuti, zato se traži ponovo
 
 // ---------- film ----------
 function openFilm(o, from = 0) {
