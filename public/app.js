@@ -303,6 +303,15 @@ function paintVakat() { // zove se svake sekunde
 async function notify(title, body = '') { if (!('Notification' in window) || Notification.permission !== 'granted') return; try { const r = await navigator.serviceWorker.getRegistration(); if (r) r.showNotification(title, { body, tag: 'namaz', lang: 'bs' }); else new Notification(title, { body, tag: 'namaz' }); } catch {} }
 const registerSw = () => { if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('/sw.js').catch(() => {}); };
 
+// ---------- ekran ----------
+// Ekran se ne gasi dok je igra otvorena i vidljiva. Preglednici to daju samo preko HTTPS-a ili na localhostu.
+let budan = null, trazi = false;
+async function drziEkran() {
+  if (!navigator.wakeLock || document.hidden || trazi || (budan && !budan.released)) return;
+  trazi = true; try { budan = await navigator.wakeLock.request('screen'); } catch {} trazi = false; // npr. štednja baterije: proba opet na sljedeći dodir
+}
+document.addEventListener('visibilitychange', drziEkran); document.addEventListener('click', drziEkran); drziEkran();
+
 // ---------- film ----------
 function openFilm(o, from = 0) {
   closeFilm(); if (!$('#vakat').hidden) return;

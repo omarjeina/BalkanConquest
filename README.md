@@ -34,6 +34,10 @@ Obavijesti preglednika rade samo preko HTTPS-a (Render) ili na `localhost`. Na t
 
 Vremena su iz podataka [vaktija.ba](https://vaktija.ba) ([repozitorij](https://github.com/vaktija/vaktija.ba)), prepakovana u `data/vaktija.json`, pa rade bez interneta za 118 gradova.
 
+## Ekran
+
+Ekran se ne gasi dok je igra otvorena i vidljiva. Preglednici to dozvoljavaju samo preko HTTPS-a (Render) ili na `localhost`, pa na telefonima preko lokalnog wifija važi uobičajeno gašenje ekrana.
+
 ## Izmjene
 
 - `questions/`: teme i pitanja. Kratke funkcije za svaku vrstu pitanja su u `questions/pomoc.js`, a bodovanje u `questions/tipovi.js`.
