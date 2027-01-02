@@ -39,7 +39,7 @@ class Room {
   }
   send(c) {
     const n = vaktija.status(this.city);
-    c.res.write(`data: ${JSON.stringify({ ...this.game.view(c.token), room: { code: this.code, open: this.open }, namaz: { city: n.city, cityName: n.cityName, next: n.next, locked: n.locked, waiting: !!this.game.paused && !n.locked } })}\n\n`);
+    c.res.write(`data: ${JSON.stringify({ ...this.game.view(c.token), room: { code: this.code, open: this.open }, namaz: { city: n.city, cityName: n.cityName, next: n.next, sunrise: n.sunrise, locked: n.locked, waiting: !!this.game.paused && !n.locked } })}\n\n`);
   }
   online(t) { return [...this.clients].some(c => c.token === t); }
   /** Poziva se svake sekunde: zatvara sobu kad nastupi vakat i otvara je 20 minuta poslije. */
@@ -47,7 +47,7 @@ class Room {
     const n = this.namaz = vaktija.status(this.city), g = this.game;
     if (n.locked && !g.paused) g.pause();
     if (!n.locked && g.paused && (g.phase === 'lobby' || g.phase === 'end')) g.resume(); // partiju u toku nastavljaju igrači kad se vrate
-    const key = [n.locked && n.locked.name, n.next.name, n.next.soon].join();
+    const key = [n.locked && n.locked.name, n.next.name, n.next.soon, n.sunrise.soon].join();
     if (key !== this.key) { this.key = key; this.push(); }
   }
 }

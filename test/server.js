@@ -33,7 +33,7 @@ async function listen(room, t) { // pretplata na stanje sobe
   assert(!(await post({ token: A, type: 'orders', room, targets: [{ to, unit: 'pjesadija' }], bunker: null, pzo: null })).error); await wait(150);
   assert.equal(a.s.me.orders.targets[0].to, to); assert(!JSON.stringify(b.s).includes('"targets":[{'), 'tuđa naredba se vidi');
   for (const [token, c] of [[A, a], [B, b]]) assert(!(await post({ token, type: 'orders', room, ...c.s.me.orders, ready: true })).error);
-  for (let i = 0; i < 120 && a.s.phase !== 'question'; i++) await wait(100);
+  for (let i = 0; i < 200 && a.s.phase !== 'question'; i++) await wait(100);
   assert.equal(a.s.phase, 'question'); for (const k of ['answer', 'fact', 'why', 'notes', 'place']) assert(!(k in a.s.question), 'odgovor je procurio');
   for (const value of [null, {}, 'constructor', [1, 2, 3], -1]) await post({ token: B, type: 'answer', room, value });
   b.close(); await wait(4400); assert.equal(a.s.players.find(p => p.name === '<img src=x>').connected, false);

@@ -5,7 +5,7 @@
   "description": "Kviz strategija na karti svijeta, online ili na lokalnom wifiju, sa pauzom za namaz",
   "scripts": {
     "start": "node server.js",
-    "test": "node test/pitanja.js && node test/server.js && node test/sim.js"
+    "test": "node test/vaktija.js && node test/pitanja.js && node test/server.js && node test/sim.js"
   },
   "engines": { "node": ">=18" }
 }

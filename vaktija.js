@@ -2,8 +2,8 @@
 // Vakti iz zvaničnih podataka vaktija.ba (data/vaktija.json): vrijede za svaku godinu i rade bez interneta.
 // Isti račun kao u API-ju: vrijeme za Sarajevo + mjesečna razlika grada + ljetno računanje vremena.
 const DATA = require('./data/vaktija.json');
-const REMIND = 10 * 60000, LOCK = 20 * 60000; // obavijest prije vakta, zatvoreno poslije
-const NAMES = ['Sabah', null, 'Podne', 'Ikindija', 'Akšam', 'Jacija']; // drugi stupac je izlazak sunca
+const REMIND = 10 * 60000, LOCK = 20 * 60000, SUNRISE = 45 * 60000; // obavijest prije vakta, zatvoreno poslije, podsjetnik za sabah prije izlaska sunca
+const NAMES = ['Zora', 'Izlazak sunca', 'Podne', 'Ikindija', 'Akšam', 'Jacija']; // zora se nigdje ne koristi, a izlazak sunca služi samo za podsjetnik
 const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Sarajevo', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' });
 const local = t => Object.fromEntries(fmt.formatToParts(t).map(p => [p.type, Number(p.value)]));
 const offset = t => { const l = local(t); return Date.UTC(l.year, l.month - 1, l.day, l.hour, l.minute, l.second) - Math.floor(t / 1000) * 1000; };
@@ -22,12 +22,13 @@ function day(city, d) {
 }
 function status(city, now = Date.now()) {
   const today = local(now), t = new Date(Date.UTC(today.year, today.month - 1, today.day + 1));
-  const list = day(city, today), prayers = [...list, ...day(city, { year: t.getUTCFullYear(), month: t.getUTCMonth() + 1, day: t.getUTCDate() })].filter(p => !p.sunrise);
+  const list = day(city, today).slice(1), all = [...list, ...day(city, { year: t.getUTCFullYear(), month: t.getUTCMonth() + 1, day: t.getUTCDate() }).slice(1)], prayers = all.filter(p => !p.sunrise), sun = all.find(p => p.sunrise && p.at > now);
   const active = prayers.find(p => now >= p.at && now < p.at + LOCK) || null, next = prayers.find(p => p.at > now);
   return {
-    city, cityName: DATA.gradovi[city], today: list.map(p => ({ name: p.sunrise ? 'Izlazak sunca' : p.name, time: p.time })),
+    city, cityName: DATA.gradovi[city], today: list.map(p => ({ name: p.name, time: p.time })),
+    sunrise: { time: sun.time, left: sun.at - now, soon: sun.at - now <= SUNRISE },
     locked: active ? { name: active.name, time: active.time, left: active.at + LOCK - now } : null,
     next: { name: next.name, time: next.time, left: next.at - now, soon: next.at - now <= REMIND },
   };
 }
-module.exports = { status, day, validCity, DEFAULT_CITY, CITIES: DATA.gradovi, LOCK, REMIND };
+module.exports = { status, day, validCity, DEFAULT_CITY, CITIES: DATA.gradovi, LOCK, REMIND, SUNRISE };

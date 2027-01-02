@@ -154,7 +154,7 @@ const settings = host => {
     <details class="cats"><summary>Kategorije unutar tema</summary>${setup.themes.filter(t => S.themes.includes(t.id) && t.cats.length > 1).map(t => `<div role="group" aria-label="${t.name}"><b>${t.name}</b><div class="chips">${t.cats.map(c => `<button class="chip" data-cat="${c.id}" data-of="${t.id}" aria-pressed="${S.cats[t.id].includes(c.id)}" ${dis}>${c.name}</button>`).join('')}</div></div>`).join('')}</details>`;
 };
 const savedName = () => { const i = $('#name'); return i ? i.value : store.get('so-ime') || ''; };
-const vakatStrip = () => (vakat && vakat.today ? `<div class="vaktija"><b>${esc(vakat.cityName)} danas</b><div>${vakat.today.map(v => `<span class="${v.name === vakat.next.name && v.time === vakat.next.time ? 'next' : ''}">${esc(v.name.replace(' sunca', ''))}<strong>${v.time}</strong></span>`).join('')}</div></div>` : '');
+const vakatStrip = () => (vakat && vakat.today ? `<div class="vaktija"><b>${esc(vakat.cityName)} danas</b><div>${vakat.today.map(v => `<span class="${v.name === vakat.next.name && v.time === vakat.next.time ? 'next' : ''}">${esc(v.name.replace(' sunca', ''))}<strong>${v.time}</strong></span>`).join('')}</div></div>` : '<div class="vaktija" hidden></div>');
 
 const panels = {
   home() {
@@ -167,7 +167,7 @@ const panels = {
       ${rooms.length ? `<h2>Otvorene sobe</h2><ul class="rooms">${rooms.map(r => `<li><div><b>${esc(r.host)}</b><small>${esc(r.mode)}, ${r.players}/${r.max}${r.locked ? ', pauza za namaz' : r.free ? '' : ', u toku'}</small></div><button class="btn" data-room="${r.code}">${r.free ? 'Uđi' : 'Gledaj'}</button></li>`).join('')}</ul>` : ''}
       <button class="btn" data-act="help">Uputstvo za igranje</button>
       ${vakatStrip()}<div class="row">${cityPick('grad')}${notifyBtn()}</div>
-      <p class="hint">Deset minuta prije namaza stiže obavijest, a prvih 20 minuta vakta igra je zatvorena. Vrijeme je iz vaktije sa vaktija.ba.</p></div>`;
+      <p class="hint">Deset minuta prije namaza stiže obavijest, a prvih 20 minuta vakta igra je zatvorena. Za sabah stiže samo podsjetnik prije izlaska sunca. Vrijeme je iz vaktije sa vaktija.ba.</p></div>`;
   },
   lobby() {
     const me = meP(), host = me && S.host === me.id, enough = S.players.length > 1, mins = Math.floor((S.namaz.next.left - (Date.now() - vakatAt)) / 60000);
@@ -267,7 +267,7 @@ function rules() {
     <h3>Krediti</h3><ul><li>Počinješ sa ${setup.rules.startGold}, a možeš imati najviše ${setup.rules.maxGold}.</li><li>Svake runde: 1 kredit i još 1 na svake 4 teritorije.</li><li>Svaki tačan odgovor donosi 1 kredit. Uči i zarađuj!</li><li>Drugi napad u rundi ima doplatu ${setup.rules.second}.</li><li>Ko osvoji prijestolnicu, uzima do 5 kredita protivnika.</li></ul>
     <h3>Vrste pitanja</h3><p>${setup.types.map(t => t.name).join(', ')}.</p>
     <h3>Savjeti</h3><ul><li>Dron je odličan kad nisi siguran u znanje: suzi ti izbor.</li><li>Nadmoćnog igrača napadnite zajedno. Svaki dodatni napad slabi njegovu odbranu.</li><li>Ko ostane bez zemlje nije ispao: diže ustanak bilo gdje.</li></ul>
-    <h3>Namaz</h3><p>Deset minuta prije svakog namaza stiže obavijest. Kad nastupi vakat, igra se zatvara na 20 minuta, a partija se pauzira i čeka vas. Vremena su iz vaktije sa vaktija.ba za grad koji izabereš.</p></div>`;
+    <h3>Namaz</h3><p>Deset minuta prije podne, ikindije, akšama i jacije stiže obavijest. Kad nastupi vakat, igra se zatvara na 20 minuta, a partija se pauzira i čeka vas. Za sabah stiže podsjetnik 45 minuta prije izlaska sunca, bez zatvaranja igre. Vremena su iz vaktije sa vaktija.ba za grad koji izabereš.</p></div>`;
 }
 function openRules() { const d = $('#uputstvo'); d.innerHTML = rules(); d.showModal(); d.scrollTop = 0; }
 
@@ -281,11 +281,11 @@ async function loadVakat() { try { const v = await (await fetch('/vakat?grad=' +
 let vakatKey = '';
 function paintVakat() { // zove se svake sekunde
   if (!vakat) return;
-  const gone = Date.now() - vakatAt, left = vakat.next.left - gone, lock = vakat.locked && vakat.locked.left - gone > 0 ? vakat.locked : null, soon = !lock && left > 0 && left <= 600000;
-  const bar = $('#namaz'); bar.hidden = !soon;
-  if (soon) {
-    bar.innerHTML = `<b>${esc(vakat.next.name)} je za ${mmss(left)}</b> <span>Privedi igru kraju i pripremi se za namaz.</span>`;
-    const id = new Date().toDateString() + vakat.next.name; if (store.get('so-javljeno') !== id) { store.set('so-javljeno', id); Zvuk.play('obavijest'); notify(`${vakat.next.name} je za ${Math.ceil(left / 60000)} min`, `Vakat nastupa u ${vakat.next.time}. Igra se tada zatvara na 20 minuta.`); }
+  const gone = Date.now() - vakatAt, left = vakat.next.left - gone, lock = vakat.locked && vakat.locked.left - gone > 0 ? vakat.locked : null, soon = !lock && left > 0 && left <= 600000, sun = vakat.sunrise.left - gone, sabah = sun > 0 && sun <= 2700000;
+  const bar = $('#namaz'); bar.hidden = !soon && !sabah;
+  if (soon || sabah) {
+    const text = sabah ? 'Sabah ističe uskoro. Klanjaj prije izlaska sunca!' : `${vakat.next.name} je uskoro`; if (bar.textContent !== text) bar.innerHTML = `<b>${esc(text)}</b>`;
+    const id = new Date().toDateString() + (sabah ? 'Sabah' : vakat.next.name); if (store.get('so-javljeno') !== id) { store.set('so-javljeno', id); Zvuk.play('obavijest'); notify(text); }
   }
   if (!room && left <= 0 && gone > 1500) { vakatAt = Date.now(); loadVakat(); }
   const el = $('#vakat'), wait = !lock && vakat.waiting && S && S.phase !== 'lobby' && S.phase !== 'end', key = lock ? 'L' + lock.name : wait ? 'W' : '';
@@ -300,7 +300,7 @@ function paintVakat() { // zove se svake sekunde
   if (wait && $('#tu')) { const h = S.players.filter(p => !p.bot); $('#tu').textContent = `Tu su: ${h.filter(p => p.connected).map(p => p.name).join(', ') || 'još niko'} (${h.filter(p => p.connected).length} od ${h.length}).`; }
   if (vakat.locked && !lock && !room) { vakat.locked = null; loadVakat(); }
 }
-async function notify(title, body) { if (!('Notification' in window) || Notification.permission !== 'granted') return; try { const r = await navigator.serviceWorker.getRegistration(); if (r) r.showNotification(title, { body, tag: 'namaz', lang: 'bs' }); else new Notification(title, { body, tag: 'namaz' }); } catch {} }
+async function notify(title, body = '') { if (!('Notification' in window) || Notification.permission !== 'granted') return; try { const r = await navigator.serviceWorker.getRegistration(); if (r) r.showNotification(title, { body, tag: 'namaz', lang: 'bs' }); else new Notification(title, { body, tag: 'namaz' }); } catch {} }
 const registerSw = () => { if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('/sw.js').catch(() => {}); };
 
 // ---------- film ----------

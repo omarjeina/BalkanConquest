@@ -27,7 +27,8 @@ Besplatni server zaspi poslije 15 minuta bez posjeta, pa prvo otvaranje zna potr
 
 - Deset minuta prije vakta igra prikaže najavu, a uz dozvolu i obavijest preglednika.
 - Prvih 20 minuta vakta igra je zatvorena. Partija se pauzira i nastavlja kad se igrači vrate.
-- Važi za sabah, podne (petkom džumu), ikindiju, akšam i jaciju, po gradu koji izabere domaćin sobe.
+- Važi za podne (petkom džumu), ikindiju, akšam i jaciju, po gradu koji izabere domaćin sobe.
+- Za sabah stiže podsjetnik 45 minuta prije izlaska sunca. Igra se tada ne zatvara.
 
 Obavijesti preglednika rade samo preko HTTPS-a (Render) ili na `localhost`. Na telefonima preko lokalnog wifija vidi se najava unutar igre. Obavijest stiže dok je stranica otvorena.
 
@@ -39,9 +40,9 @@ Vremena su iz podataka [vaktija.ba](https://vaktija.ba) ([repozitorij](https://g
 - `empires.js`: imperije, boje i moći
 - `game.js`: pravila, modovi, trajanje faza, cijene i događaji
 - `map.js`: teritorije, kontinenti i morske rute
-- `vaktija.js`: trajanje zaključavanja (`LOCK`) i najave (`REMIND`)
+- `vaktija.js`: trajanje zaključavanja (`LOCK`) i najave (`REMIND`) i podsjetnika za sabah (`SUNRISE`)
 - `public/film.js`, `public/karta.js`, `public/zvuk.js`: filmske scene, karta i zvučni efekti
 
-`npm test` provjeri sva pitanja, server sa dva igrača i odigra 1000 partija (oko jedne minute). Poslije izmjene ponovo pokreni server.
+`npm test` provjeri vaktiju, sva pitanja, server sa dva igrača i odigra 1000 partija (oko jedne minute). Poslije izmjene ponovo pokreni server.
 
 Font Jost je pod SIL OFL licencom, a `vendor/qrcode` pod MIT.
