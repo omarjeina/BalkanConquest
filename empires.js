@@ -1,11 +1,12 @@
 'use strict';
+// Izmišljene imperije. `mod` su brojevi koje čita game.js, `motif` je uzorak u public/mapa.js.
 module.exports = [
-  { id: 'osmanlije', name: 'Osmansko carstvo', ruler: 'Mehmed II Osvajač', capital: 'bitinija', color: '#2FA36B', motif: 'zub', power: 'Janjičari', text: '+5 snage u svakom napadu.' },
-  { id: 'bizant', name: 'Bizantsko carstvo', ruler: 'Justinijan I', capital: 'carigrad', color: '#9A5BD0', motif: 'krst', power: 'Grčka vatra', text: '+7 snage kad god se braniš.' },
-  { id: 'rim', name: 'Rimsko carstvo', ruler: 'Dioklecijan', capital: 'srijem', color: '#DE4038', motif: 'stepenice', power: 'Legije', text: '+7 snage u napadu i odbrani, jer si okružen sa svih strana.' },
-  { id: 'mleci', name: 'Mletačka republika', ruler: 'Dužd Enrico Dandolo', capital: 'krit', color: '#25B3C4', motif: 'val', power: 'Mornarica', text: 'Napadaš svaku pokrajinu na obali.' },
-  { id: 'habsburg', name: 'Habsburška monarhija', ruler: 'Marija Terezija', capital: 'kranjska', color: '#F2BE22', motif: 'romb', power: 'Bečki dvor', text: 'Svake runde dobijaš 1 zlatnik više.' },
-  { id: 'srbija', name: 'Srpsko carstvo', ruler: 'Stefan Dušan', capital: 'skoplje', color: '#4C86EC', motif: 'ruza', power: 'Oklopnici', text: '+18 snage kad napadaš igrača s više bodova od sebe.' },
-  { id: 'bosna', name: 'Bosansko kraljevstvo', ruler: 'Tvrtko I', capital: 'bosna', color: '#EDE7F2', motif: 'ljiljan', power: 'Bosanski inat', text: 'Kad odbiješ napad: 2 zlatnika i +10 u napadu iduće runde.' },
-  { id: 'bugarska', name: 'Bugarsko carstvo', ruler: 'Simeon I Veliki', capital: 'trnovo', color: '#F07F2E', motif: 'sunce', power: 'Preslavska škola', text: 'Špijun ti je uvijek besplatan.' },
+  { id: 'aurora', name: 'Savez Aurora', motto: 'Svjetlost sjevera', capital: 'atlantik', color: '#4FB3E8', motif: 'romb', power: 'Nebeska flota', text: 'Avion košta 1 kredit manje.', mod: { cheap: { avion: 1 } } },
+  { id: 'solara', name: 'Republika Solara', motto: 'Sunce nikad ne zalazi', capital: 'brazil', color: '#F6BE2C', motif: 'sunce', power: 'Solarne farme', text: 'Svake četvrte runde dobijaš 2 kredita više.', mod: { solar: 2 } },
+  { id: 'valdor', name: 'Kraljevina Valdor', motto: 'Zid koji pamti', capital: 'zapad', color: '#A77BEB', motif: 'stepenice', power: 'Majstori tvrđava', text: 'Bunker i PZO te koštaju samo 1 kredit.', mod: { build: 1 } },
+  { id: 'zahrun', name: 'Emirat Zahrun', motto: 'Brži od pješčane oluje', capital: 'arabija', color: '#F0803C', motif: 'dine', power: 'Pustinjske kolone', text: 'Tenkovi dobijaju +12 snage, a napad sa više strana te ne slabi.', mod: { unit: { tenk: 12 }, nosiege: true } },
+  { id: 'kilima', name: 'Unija Kilima', motto: 'Padni, ustani, pobijedi', capital: 'savana', color: '#46B96A', motif: 'zub', power: 'Kontranapad', text: 'Kad odbiješ napad: 2 kredita i +12 snage iduće runde.', mod: { spite: 12 } },
+  { id: 'jadeon', name: 'Dominion Jadeon', motto: 'Strpljenje i preciznost', capital: 'kina', color: '#2CC2B0', motif: 'val', power: 'Roj dronova', text: 'Dron košta 1 kredit manje i dobija +5 snage.', mod: { cheap: { dron: 1 }, unit: { dron: 5 } } },
+  { id: 'boreja', name: 'Carstvo Boreja', motto: 'Zima je naš saveznik', capital: 'sibir', color: '#E4ECF2', motif: 'pahulja', power: 'Ledeni štit', text: '+24 snage kad god se braniš.', mod: { defend: 24 } },
+  { id: 'koral', name: 'Koralna federacija', motto: 'Svaka obala je blizu', capital: 'iaustralija', color: '#F26D8B', motif: 'krug', power: 'Desant', text: 'Pješadija napada svaku obalu na svijetu i dobija +10 snage.', mod: { landing: true, unit: { pjesadija: 10 } } },
 ];

@@ -1,0 +1,11 @@
+# Render Blueprint: New > Blueprint > izaberi ovaj repo i granu globalna-verzija.
+services:
+  - type: web
+    name: svjetska-osvajanja
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: globalna-verzija
+    buildCommand: node --version
+    startCommand: node server.js
+    healthCheckPath: /zdravlje

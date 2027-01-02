@@ -3,30 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#141B3D">
-<title>Balkanska osvajanja</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path fill='%23B3243B' d='M0 0h8v8H0z'/><path fill='%23F2BE22' d='M3 1h2v1h1v1h1v2H6v1H5v1H3V6H2V5H1V3h1V2h1z'/></svg>">
+<meta name="theme-color" content="#0B2A35">
+<meta name="description" content="Kviz osvajanja svijeta za 2 do 8 igrača: znanjem, tenkovima, avionima, dronovima i raketama.">
+<title>Svjetska osvajanja</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23FFC93C' d='M16 1l13 7.5v15L16 31 3 23.500v-15z'/><path fill='%230B2A35' d='M16 7l8 4.600v9L16 25l-8-4.400v-9zM16 12l-3.500 2v4l3.500 2 3.500-2v-4z'/></svg>">
+<link rel="preload" href="/jost.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs id="defs"></defs>
-  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M2 7l5 5 5-9 5 9 5-5-2 13H4z"/></symbol>
-  <symbol id="i-fort" viewBox="0 0 24 24"><path d="M3 3h4v3h3V3h4v3h3V3h4v7h-2v11h-5v-5h-4v5H5V10H3z"/></symbol>
-  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6l5 6-5 6-5-6z" fill="#8A5A00"/></symbol>
-  <symbol id="i-eye" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M1 12C5 5 19 5 23 12 19 19 5 19 1 12zm11-5a5 5 0 100 10 5 5 0 000-10zm0 3a2 2 0 110 4 2 2 0 010-4z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1l3.200 7.200 7.800.8-5.900 5.200 1.700 7.800-6.800-4-6.800 4 1.700-7.800L1 9l7.800-.8z"/></symbol>
+  <symbol id="i-bunker" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M1 21v-5l4-9h14l4 9v5zM7 12v3h10v-3z"/></symbol>
+  <symbol id="i-pzo" viewBox="0 0 24 24"><path d="M3 9a9 9 0 0012 12l-4.500-4.500L16 11l-2.500-2.500L8 14zM14 2a8 8 0 018 8h-3a5 5 0 00-5-5z"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><path d="M12 1l9.500 5.500v11L12 23l-9.500-5.500v-11z"/><path d="M13.500 5L7 13h4l-1 6 7-8.500h-4.500z" fill="#0B2A35"/></symbol>
+  <symbol id="i-core" viewBox="0 0 24 24"><path d="M12 1l9.500 5.500v11L12 23l-9.500-5.500v-11z" opacity=".45"/><path d="M12 6l5 3v6l-5 3-5-3V9z"/></symbol>
 </svg>
+<div id="namaz" role="status" hidden></div>
 <header id="top" hidden>
   <div id="timer"><i></i></div>
-  <div class="bar"><b id="phase"></b><span id="clock"></span><span id="gold"></span><button id="mute" class="plain" aria-label="Zvuk">🔊</button></div>
+  <div class="bar"><b id="phase"></b><span id="clock" aria-hidden="true"></span><span id="gold"></span>
+    <button id="help" class="plain" aria-label="Uputstvo">?</button><button id="mute" class="plain" aria-label="Zvuk"></button></div>
 </header>
 <main id="main">
-  <section id="mapbox" hidden><svg id="map" role="application" aria-label="Mapa Balkana"></svg></section>
+  <section id="mapbox" aria-label="Karta svijeta"><svg id="map" role="application" aria-label="Karta svijeta"></svg><canvas id="fx" aria-hidden="true"></canvas>
+    <div id="zoom"><button data-zoom="in" aria-label="Uvećaj">+</button><button data-zoom="out" aria-label="Umanji">−</button><button data-zoom="all" aria-label="Cijeli svijet">◎</button></div></section>
   <section id="panel"><p class="hint">Povezivanje…</p></section>
 </main>
 <div id="floats" aria-hidden="true"></div>
+<div id="kino" hidden><canvas aria-hidden="true"></canvas><div id="kadar" aria-live="polite"></div><button id="preskoci" class="btn">Preskoči</button></div>
+<div id="vakat" role="alertdialog" aria-labelledby="vakat-h" hidden></div>
+<dialog id="uputstvo" aria-label="Uputstvo"></dialog>
 <div id="toast" role="status"></div>
 <div id="offline" hidden>Veza je prekinuta. Ponovo se povezujem…</div>
-<script src="/app.js"></script>
+<script src="/zvuk.js"></script><script src="/film.js"></script><script src="/karta.js"></script><script src="/pitanja.js"></script><script src="/app.js"></script>
 </body>
 </html>

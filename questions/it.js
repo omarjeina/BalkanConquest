@@ -1,5 +1,5 @@
 'use strict';
-const { c, n, m, o } = require('./pomoc');
+const { c, n, o } = require('./pomoc');
 const OLD = 'Poredaj od najstarijeg do najnovijeg.';
 module.exports = {
   kod: {
@@ -110,17 +110,6 @@ module.exports = {
       o(OLD, ['Microsoft', '1975.'], ['Amazon', '1994.'], ['Google', '1998.'], ['Facebook', '2004.']),
       o(OLD, ['World Wide Web', '1991.'], ['Wikipedia', '2001.'], ['Instagram', '2010.'], ['ChatGPT', '2022.']),
       o(OLD, ['Windows 95', '1995.'], ['Windows XP', '2001.'], ['Windows 7', '2009.'], ['Windows 11', '2021.']),
-    ],
-    map: [
-      m('Gdje je rođen Nikola Tesla?', 'Smiljan', 15.32, 44.57),
-      m('Gdje je rođen fizičar i izumitelj Mihajlo Pupin?', 'Idvor', 20.51, 45.19),
-      m('Kod kojeg je ostrva nađen najstariji poznati „analogni računar“?', 'Antikitera', 23.3, 35.87),
-      m('Gdje su se pravili bugarski računari Pravec?', 'Pravec', 23.91, 42.89),
-      m('Gdje je sjedište Infobipa, prvog hrvatskog „jednoroga“?', 'Vodnjan', 13.85, 44.96),
-      m('Koji je rumunski grad dobio nadimak „Hackerville“?', 'Râmnicu Vâlcea', 24.37, 45.1),
-      m('Gdje je slovenski superračunar Vega?', 'Maribor', 15.65, 46.55),
-      m('U kojem je gradu osnovan UiPath?', 'Bukurešt', 26.1, 44.43),
-      m('U kojem je gradu Voja Antonić napravio računar Galaksija?', 'Beograd', 20.46, 44.82),
     ],
   },
 };

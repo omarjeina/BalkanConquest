@@ -1,5 +1,5 @@
 'use strict';
-const { c, n, m, o } = require('./pomoc');
+const { c, n, o } = require('./pomoc');
 const OLD = 'Poredaj od najstarijeg do najnovijeg.';
 module.exports = {
   kuran: {
@@ -108,16 +108,6 @@ module.exports = {
     order: [
       o('Poredaj dinastije po početku vladavine.', ['Emevije', '661.'], ['Abasije', '750.'], ['Fatimije', '909.'], ['Osmanlije', 'oko 1299.']),
       o('Poredaj građevine od najstarije.', ['Kupola na stijeni', 'oko 691.'], ['Velika džamija u Kordobi', '785.'], ['Selimija u Jedrenu', '1575.'], ['Plava džamija u Istanbulu', '1616.']),
-    ],
-    map: [
-      m('Gdje je Gazi Husrev-begova džamija?', 'Sarajevo', 18.43, 43.86), m('Gdje je džamija Ferhadija?', 'Banja Luka', 17.19, 44.77),
-      m('Gdje je džamija Aladža?', 'Foča', 18.78, 43.5), m('Gdje je Sinanovo remek-djelo, džamija Selimija?', 'Jedrene (Edirne)', 26.56, 41.68),
-      m('Gdje je Šarena džamija oslikana cvijećem, na rijeci Peni?', 'Tetovo', 20.97, 42.01), m('Gdje je Ethem-begova džamija?', 'Tirana', 19.82, 41.33),
-      m('Gdje je tekija na izvoru Bune?', 'Blagaj', 17.9, 43.26), m('Gdje je Sinan-pašina džamija pod Kaljajom?', 'Prizren', 20.74, 42.21),
-      m('Gdje je Tombul-džamija?', 'Šumen', 26.92, 43.27), m('Gdje je Ulu-džamija s dvadeset kupola?', 'Bursa', 29.06, 40.18),
-      m('Gdje je Altun-alem džamija?', 'Novi Pazar', 20.52, 43.14), m('Gdje je džamija Sulejmanija, mjesto Sinanovog turbeta?', 'Istanbul', 28.96, 41.02),
-      m('Gdje je Karađoz-begova džamija?', 'Mostar', 17.81, 43.34), m('Gdje je Ajvatovica, dovište s velikim godišnjim okupljanjem?', 'Prusac', 17.38, 44.08),
-      m('Gdje je džamija Banja-baši?', 'Sofija', 23.32, 42.7), m('Gdje je Hadži-Alijina džamija iznad Neretve?', 'Počitelj', 17.73, 43.13),
     ],
   },
 };

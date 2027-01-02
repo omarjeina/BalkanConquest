@@ -1,8 +1,6 @@
 'use strict';
-const c = (q, ...a) => ({ q, a });
-const n = (q, a, min, max, tol, unit) => ({ q, a, min, max, tol, unit });
-const m = (q, place, lon, lat) => ({ q, place, lon, lat });
-const o = (...a) => ({ q: 'Poredaj od najstarijeg do najnovijeg.', a });
+const { c, n, o: poredaj } = require('./pomoc');
+const o = (...a) => poredaj('Poredaj od najstarijeg do najnovijeg.', ...a);
 
 exports.choice = [
   c('Ko je osvojio Carigrad 1453. godine?', 'Mehmed II', 'Sulejman Veličanstveni', 'Bajazid I', 'Selim I'),
@@ -113,27 +111,6 @@ exports.number = [
   n('Koje je godine Milanskim ediktom kršćanstvo postalo dozvoljeno u Rimskom carstvu?', 313, 50, 600, 40),
   n('Koje je godine Simeon I postao vladar Bugarske?', 893, 650, 1200, 50),
   n('Koje je godine Austro-Ugarska pripojila Bosnu i Hercegovinu?', 1908, 1850, 1950, 9),
-];
-
-exports.map = [
-  m('Gdje je Sarajevo?', 'Sarajevo', 18.41, 43.86), m('Gdje je Mostar i njegov Stari most?', 'Mostar', 17.81, 43.34),
-  m('Gdje je Dubrovnik?', 'Dubrovnik', 18.09, 42.65), m('Gdje je Beograd?', 'Beograd', 20.46, 44.82),
-  m('Gdje je Zagreb?', 'Zagreb', 15.98, 45.81), m('Gdje je Dioklecijanova palača?', 'Split', 16.44, 43.51),
-  m('Gdje je Sofija?', 'Sofija', 23.32, 42.7), m('Gdje je Atina?', 'Atina', 23.73, 37.98),
-  m('Gdje se 1389. odigrala Kosovska bitka?', 'Kosovo polje, kod Prištine', 21.1, 42.7),
-  m('Gdje je bila antička Troja?', 'Troja', 26.24, 39.96), m('Gdje je bila antička Sparta?', 'Sparta', 22.43, 37.08),
-  m('Gdje je Olimp, planina grčkih bogova?', 'Olimp', 22.36, 40.08), m('Gdje je Skenderbegova tvrđava Kruja?', 'Kruja', 19.79, 41.51),
-  m('Gdje je Drakulin dvor Trgovište?', 'Trgovište (Târgoviște)', 25.46, 44.93), m('Gdje je Bukurešt?', 'Bukurešt', 26.1, 44.43),
-  m('Gdje je Jedrene, stara osmanska prijestolnica?', 'Jedrene (Edirne)', 26.56, 41.68), m('Gdje je Bursa, prva velika osmanska prijestolnica?', 'Bursa', 29.06, 40.19),
-  m('Gdje su se 480. pr. n. e. borili Spartanci? Pokaži Termopile.', 'Termopile', 22.54, 38.8), m('Gdje je Ohrid?', 'Ohrid', 20.8, 41.11),
-  m('Gdje je Veliko Trnovo, prijestolnica Drugog bugarskog carstva?', 'Veliko Trnovo', 25.63, 43.08), m('Gdje je Varna?', 'Varna', 27.91, 43.21),
-  m('Gdje je Niš, rodni grad cara Konstantina?', 'Niš', 21.9, 43.32), m('Gdje je Višegrad i „Na Drini ćuprija“?', 'Višegrad', 19.29, 43.78),
-  m('Gdje je Jajce, posljednja prijestolnica bosanskih kraljeva?', 'Jajce', 17.27, 44.34), m('Gdje je Knosos, dvor kralja Minosa?', 'Knosos', 25.16, 35.3),
-  m('Gdje je Cetinje, stara crnogorska prijestolnica?', 'Cetinje', 18.92, 42.39), m('Gdje je Skadar?', 'Skadar', 19.51, 42.07),
-  m('Gdje je Pula i njena rimska arena?', 'Pula', 13.85, 44.87), m('Gdje je Delfi, najpoznatije proročište?', 'Delfi', 22.5, 38.48),
-  m('Gdje je bio rimski Sirmium? Danas je to Sremska Mitrovica.', 'Sremska Mitrovica', 19.61, 44.97), m('Gdje je Bihać?', 'Bihać', 15.87, 44.81),
-  m('Gdje je Travnik, grad bosanskih vezira?', 'Travnik', 17.67, 44.23), m('Gdje je Efes i njegov Artemidin hram?', 'Efes', 27.34, 37.94),
-  m('Gdje je Plovdiv?', 'Plovdiv', 24.75, 42.15), m('Gdje je Solun?', 'Solun', 22.94, 40.64),
 ];
 
 exports.order = [

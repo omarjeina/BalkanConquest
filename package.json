@@ -1,1 +1,11 @@
-{ "name": "balkan-conquest", "version": "1.0.0", "private": true, "description": "Kviz osvajanja Balkana za lokalni wifi", "scripts": { "start": "node server.js", "test": "node test/sim.js" }, "engines": { "node": ">=16" } }
+{
+  "name": "svjetska-osvajanja",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Kviz strategija na karti svijeta, online ili na lokalnom wifiju, sa pauzom za namaz",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/pitanja.js && node test/server.js && node test/sim.js"
+  },
+  "engines": { "node": ">=18" }
+}
